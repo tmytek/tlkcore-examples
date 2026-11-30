@@ -2,7 +2,8 @@ cmake_minimum_required(VERSION 3.5...3.18)
 project(tmy_dev_example CXX)
 
 ### Configure Compiler ########################################################
-set(CMAKE_CXX_STANDARD 11)
+# Same as lib_usrp_spi: usrp_fbs.hpp includes UHD headers, which need C++17 on UHD >= 4.10
+set(CMAKE_CXX_STANDARD 17)
 # set(CMAKE_CXX_FLAGS "-g")
 
 ### Set up build environment ##################################################
