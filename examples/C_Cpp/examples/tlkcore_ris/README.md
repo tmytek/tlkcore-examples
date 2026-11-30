@@ -52,6 +52,6 @@ After the above process, build the example code then runs the left commands.
 
 ### 3. Execute the built binary
 
-This directory contains the generated binary: tlkcore_fbs, just run the command under tlkcore_ris/:
+This directory contains the generated binary: tlkcore_ris, just run the command under tlkcore_ris/:
 
     ./tlkcore_ris

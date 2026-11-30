@@ -38,7 +38,7 @@ Here is a C/C++ fast beamsteering example to control BBoxOne 5G and UD devices v
 * There are some linked files, please build lib_tlkcore_cpp/ and lib_usrp_spi/ if necessary.
   * **libtlkcore_lib.so** -> ../../lib_tlkcore_cpp/libtlkcore_lib.so
     * **include/tlkcore_lib.hpp** -> ../../lib_tlkcore_cpp/include/tlkcore_lib.hpp
-  * [FBS] **libusrp_fbs.so** -> ../../lib_usrp_spi/libusrp_fbs.so
+  * [FBS] **libusrp_fbs.so** -> ../../lib_usrp_spi/libusrp_fbs.so, **required** for FBS (the default), please build it on your own machine
   * **include/usrp_fbs.hpp** -> ../../lib_usrp_spi/include/usrp_fbs.hpp
 
 
@@ -50,7 +50,7 @@ Please reference [Building TLKCore C++ shared library using CMake](../../lib_tlk
 
 ### 2. [FBS] Building UHD application/library using CMake
 
-Please reference [Building UHD application/library using CMake](../../lib_usrp_spi/)
+Please reference [Building UHD application/library using CMake](../../lib_usrp_spi/), it requires UHD 4.3.0 or later.
 
 ### 3. Building example applications using CMake
 
@@ -65,6 +65,6 @@ After above process, there are 2 build options to choose example runs for FBS or
 
 ### 4. Execute the built binary
 
-This directory contains the generated binary: tlkcore_fbs, just run the command under examples/:
+This directory contains the generated binary: tlkcore_fbs, just run the command under tlkcore_fbs/:
 
     ./tlkcore_fbs
