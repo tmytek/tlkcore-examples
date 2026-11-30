@@ -22,19 +22,16 @@ class TMYConfig():
                 ...
                 */
         """
-        # Regular expression for comments
+        # Regular expression for comments, JSON strings are matched first and kept as is,
+        # so "//" or "/*" inside a string (e.g. the "//" description key) is not a comment
         comment_re = re.compile(
-            '(^)?[^\S\n]*/(?:\*(.*?)\*/[^\S\n]*|/[^\n]*)($)?',
-            re.DOTALL | re.MULTILINE
+            r'("(?:\\.|[^"\\])*")|[^\S\n]*/(?:\*.*?\*/[^\S\n]*|/[^\n]*)',
+            re.DOTALL
         )
         with open(path) as f:
             content = ''.join(f.readlines())
-            ## Looking for comments
-            match = comment_re.search(content)
-            while match:
-                # single line comment
-                content = content[:match.start()] + content[match.end():]
-                match = comment_re.search(content)
+            ## Remove comments, keep strings
+            content = comment_re.sub(lambda m: m.group(1) or '', content)
 
             # print content
             # Return json file
